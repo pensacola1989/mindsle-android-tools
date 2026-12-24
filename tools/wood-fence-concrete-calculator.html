@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Wood Privacy Fence Post, Picket &amp; Concrete Bag Calculator | Android App</title>
+  <meta name="description" content="Estimate straight-run wood fence posts, sections, pickets with waste, and cylindrical post-hole concrete bags instantly. Get the offline Fence Material Cost Estimator on Google Play." />
+  <style>
+    :root { --bg:#f8f6f2; --card:#ffffff; --ink:#1f2421; --muted:#5c635f; --accent:#2d6a4f; --border:#e0ddd6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+    h1 { font-size:1.85rem; line-height:1.2; margin:0 0 12px; }
+    p.lead { color:var(--muted); margin:0 0 24px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:14px; }
+    label { display:block; font-size:0.88rem; font-weight:600; margin-bottom:5px; }
+    input { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:1rem; }
+    .results { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-top:18px; }
+    .stat { background:#f1f7f4; border:1px solid #d1e5da; border-radius:10px; padding:14px; }
+    .stat small { display:block; color:var(--muted); font-size:0.8rem; }
+    .stat strong { font-size:1.25rem; color:var(--accent); }
+    .cta { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; padding:12px 20px; border-radius:10px; margin-top:10px; }
+    footer { font-size:0.85rem; color:var(--muted); margin-top:28px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Wood Privacy Fence Posts, Pickets &amp; Concrete Bag Calculator</h1>
+    <p class="lead">Quick straight-run wood fence material takeoff for contractors, landscapers, and DIY builders.</p>
+    <section class="card">
+      <div class="grid">
+        <div><label for="len">Total Fence Run (ft)</label><input id="len" type="number" min="8" step="1" value="120" /></div>
+        <div><label for="space">Max Post Spacing (ft)</label><input id="space" type="number" min="4" max="12" step="0.5" value="8" /></div>
+        <div><label for="pw">Picket Width (in)</label><input id="pw" type="number" min="2" max="12" step="0.25" value="5.5" /></div>
+        <div><label for="depth">Hole Depth (in)</label><input id="depth" type="number" min="12" max="60" step="1" value="30" /></div>
+      </div>
+      <div class="results">
+        <div class="stat"><small>Fence Sections</small><strong id="secOut">15</strong></div>
+        <div class="stat"><small>Total Posts</small><strong id="postOut">16</strong></div>
+        <div class="stat"><small>Pickets (+10% Waste)</small><strong id="picketOut">288</strong></div>
+        <div class="stat"><small>80 lb Concrete Bags (10&quot; hole)</small><strong id="bagOut">37</strong></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Need Gate Openings, Rails, Custom Local Prices &amp; Offline Jobsite Budgets?</h2>
+      <p>The <strong>Fence Material Cost Estimator</strong> Android app runs 100% offline on the jobsite with gate count &amp; opening widths, rails per section, custom auger diameter, bag yield (50/60/80 lb), and itemized lumber-yard budgets — no account or subscription.</p>
+      <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.fenceestimator" rel="noopener">Get it on Google Play (Android)</a>
+    </section>
+    <footer>Estimates assume straight-run wood layouts without subtracting post displacement. Verify local frost depth and utility lines before digging.</footer>
+  </main>
+  <script>
+    function calc() {
+      const len = Math.max(1, parseFloat(document.getElementById('len').value) || 0);
+      const sp = Math.max(2, parseFloat(document.getElementById('space').value) || 8);
+      const pw = Math.max(1, parseFloat(document.getElementById('pw').value) || 5.5);
+      const depthIn = Math.max(6, parseFloat(document.getElementById('depth').value) || 30);
+      const sections = Math.ceil(len / sp);
+      const posts = sections + 1;
+      const pickets = Math.ceil((len * 12 / pw) * 1.10);
+      const holeCuFt = Math.PI * Math.pow(5 / 12, 2) * (depthIn / 12);
+      const bags = Math.ceil((posts * holeCuFt) / 0.60);
+      document.getElementById('secOut').textContent = sections;
+      document.getElementById('postOut').textContent = posts;
+      document.getElementById('picketOut').textContent = pickets;
+      document.getElementById('bagOut').textContent = bags;
+    }
+    document.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+    calc();
+  </script>
+</body>
+</html>

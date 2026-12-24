@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pensacola1989.github.io/mindsle-android-tools/sitemap.xml
