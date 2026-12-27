@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Contractor Invoice &amp; Tax Total Calculator — Offline Android PDF App</title>
+  <meta name="description" content="Calculate invoice subtotals, discounts, sales tax, and grand totals in seconds. Generate clean PDF invoices offline on Android with zero monthly subscriptions." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Invoice & Tax Total Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:32px auto;padding:0 18px;background:#fcfcfa;color:#14211d;line-height:1.6}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px}
+    h1{margin:0 0 8px;font-size:1.65rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{font-size:.85rem;color:#475569;display:block;margin-bottom:4px}
+    input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#14211d;color:#fcfcfa;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.7rem;font-weight:700;color:#34d399}
+    .cta{display:inline-block;margin-top:14px;background:#b45309;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Contractor Invoice, Discount &amp; Tax Total Calculator</h1>
+    <p>Quickly calculate labor, materials, discount, and sales tax totals before sending a client quote or invoice.</p>
+    <div class="grid">
+      <div><label>Labor Hours</label><input id="hrs" type="number" step="0.5" value="8" /></div>
+      <div><label>Hourly Rate ($)</label><input id="rate" type="number" step="1" value="85" /></div>
+      <div><label>Materials ($)</label><input id="mat" type="number" step="1" value="240" /></div>
+      <div><label>Discount ($)</label><input id="disc" type="number" step="1" value="0" /></div>
+      <div><label>Sales Tax (%)</label><input id="tax" type="number" step="0.1" value="8.25" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div id="sub" style="margin-top:6px;font-size:.95rem;color:#cbd5e1"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Generate Clean PDF Invoices &amp; Quotes Offline Without Monthly Subscriptions</h2>
+    <p><strong>Invoice PDF Desk</strong> for Android creates watermark-free PDF invoices &amp; estimates on your phone with saved clients and Paid/Unpaid tracking — no account wall, no recurring fee.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.invoicepdfdesk">Get it on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const subVal = (+hrs.value||0)*(+rate.value||0) + (+mat.value||0);
+      const afterDisc = Math.max(0, subVal - (+disc.value||0));
+      const taxVal = afterDisc * ((+tax.value||0)/100);
+      const grand = afterDisc + taxVal;
+      res.textContent = `Total: $${grand.toFixed(2)}`;
+      sub.textContent = `Subtotal: $${subVal.toFixed(2)}  ·  Discount: -$${(+disc.value||0).toFixed(2)}  ·  Tax: $${taxVal.toFixed(2)}`;
+    }
+    document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>

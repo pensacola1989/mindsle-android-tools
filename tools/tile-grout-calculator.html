@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Tile, Box &amp; Waste Calculator (Straight, Diagonal, Herringbone)</title>
+  <meta name="description" content="Calculate exact tile count, boxes to order, and layout waste percentage for floor and wall projects. Get the offline Android Tile & Grout Area Calculator." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Tile & Grout Area Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:32px auto;padding:0 18px;background:#faf9f6;color:#1f4e5f;line-height:1.6}
+    .card{background:#fff;border:1px solid #e5e1d8;border-radius:14px;padding:24px;margin-bottom:20px}
+    h1{margin:0 0 8px;font-size:1.65rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    label{font-size:.85rem;color:#475569;display:block;margin-bottom:4px}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#1f4e5f;color:#faf9f6;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.6rem;font-weight:700;color:#fca5a5}
+    .cta{display:inline-block;margin-top:14px;background:#c2593f;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tile, Box &amp; Layout Waste Calculator</h1>
+    <p>Estimate net square footage, tile count, and boxes to order for straight, diagonal, or herringbone layouts.</p>
+    <div class="grid">
+      <div><label>Room Length (ft)</label><input id="rl" type="number" step="0.1" value="12" /></div>
+      <div><label>Room Width (ft)</label><input id="rw" type="number" step="0.1" value="10" /></div>
+      <div><label>Tile Length (in)</label><input id="tl" type="number" step="0.5" value="24" /></div>
+      <div><label>Tile Width (in)</label><input id="tw" type="number" step="0.5" value="12" /></div>
+      <div><label>Tiles per Box</label><input id="tpb" type="number" value="8" /></div>
+      <div><label>Layout Pattern Waste</label><select id="w"><option value="10">Straight / Grid (+10%)</option><option value="12">Running Bond (+12%)</option><option value="15">Diagonal (+15%)</option><option value="20">Herringbone (+20%)</option></select></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div id="sub" style="margin-top:6px;font-size:.95rem;color:#cbd5e1"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Multi-Room Cutouts, Grout Bags &amp; Thinset Estimates Offline?</h2>
+    <p><strong>Tile &amp; Grout Area Calculator</strong> for Android calculates multiple walls/floors, door &amp; window cutouts, grout weight, thinset mortar bags, and project budgets offline with zero ads.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.tilegroutcalc">Get it on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const area = (+rl.value||0)*(+rw.value||0);
+      const tileSqFt = ((+tl.value||1)*(+tw.value||1))/144;
+      const waste = 1 + (+w.value||0)/100;
+      const tiles = Math.ceil((area / tileSqFt) * waste);
+      const boxes = Math.ceil(tiles / Math.max(1, +tpb.value||1));
+      res.textContent = `${tiles} tiles  ·  ${boxes} boxes`;
+      sub.textContent = `Net area: ${area.toFixed(1)} sq ft (${(area*0.0929).toFixed(1)} m²)  ·  With ${w.value}% waste: ${(area*waste).toFixed(1)} sq ft`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>
