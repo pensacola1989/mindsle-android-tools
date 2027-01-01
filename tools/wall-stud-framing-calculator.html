@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Wall Stud, Top Plate &amp; 16" OC Framing Calculator</title>
+  <meta name="description" content="Calculate 16-inch or 24-inch on-center wall studs, 3-stud corners, top and bottom plates, and 4x8 OSB sheathing sheets." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Wall Stud & 16 OC Framing Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#1e293b;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.58rem;font-weight:800;color:#fbbf24}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#9a3412;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Wall Stud, Plate &amp; Sheathing Calculator</h1>
+    <p>Estimate 2x4 or 2x6 framing studs, 3-stud corners, double top plates, and 4x8 OSB sheathing sheets with waste included.</p>
+    <div class="row">
+      <div><label>Wall Length (ft)</label><input id="len" type="number" value="24" step="0.5" /></div>
+      <div><label>Ceiling Height (ft)</label><input id="ht" type="number" value="8" step="0.5" /></div>
+      <div><label>On-Center Spacing</label><select id="oc"><option value="12">12" OC</option><option value="16" selected>16" OC</option><option value="19.2">19.2" OC</option><option value="24">24" OC</option></select></div>
+      <div><label>3-Stud Corners</label><input id="cor" type="number" value="2" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Door &amp; Window Headers, King/Jack Studs &amp; Multi-Room Lumber Lists Offline?</h2>
+    <p><strong>Wall Stud &amp; Framing Takeoff</strong> for Android runs 100% offline on the jobsite with zero ads and zero logins.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.wallstudcalc&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Wall Stud &amp; Framing Takeoff on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const L=Math.max(1,+len.value||24), H=Math.max(4,+ht.value||8), OC=+oc.value||16, C=Math.max(0,Math.round(+cor.value||0));
+      const field=Math.ceil((L*12)/OC)+1;
+      const studs=Math.ceil((field+C*2)*1.10);
+      const plates16=Math.ceil(((L*3)/16)*1.10);
+      const osb=Math.ceil(((L*H)/32)*1.10);
+      res.textContent=`${studs} Studs · ${plates16}× 16ft Plates · ${osb} OSB Sheets`;
+      sub.textContent=`Includes 10% cull waste (${field} field studs + ${C*2} corner backing studs, single bottom + double top plate)`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>
