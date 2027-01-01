@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Board Foot & Hardwood Lumber Cost Calculator — Android App</title>
+  <meta name="description" content="Calculate board feet (BF = T x W x L / 12), total species cost per board foot, and waste allowance for rough or surfaced hardwood." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Board Foot & Hardwood Lumber Cost Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.65rem;font-weight:800;color:#38bdf8}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+    .cta:hover{background:#c2410c}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Board Foot & Hardwood Lumber Cost Calculator</h1>
+    <p>Compute exact board footage and lumberyard ticket cost from thickness (quarters or inches), width, length, and $/BF price.</p>
+    <div class="row">
+      <div><label>Thickness (in, e.g. 4/4=1)</label><input id="th" type="number" value="1" step="0.25" /></div>
+      <div><label>Width (in)</label><input id="wd" type="number" value="7.5" step="0.25" /></div>
+      <div><label>Length (ft)</label><input id="ln" type="number" value="8" step="0.5" /></div>
+      <div><label>Qty Boards</label><input id="qt" type="number" value="6" /></div>
+    </div>
+    <div class="row">
+      <div><label>Price ($ / Board Foot)</label><input id="pr" type="number" value="6.85" step="0.05" /></div>
+      <div><label>Milling Waste (%)</label><input id="ws" type="number" value="15" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Tallying Mixed-Width Hardwood Bundles & Doyle/Scribner Log Scale at the Yard?</h2>
+    <p><strong>Board Foot & Lumber Cost Calc</strong> for Android runs 100% offline on the jobsite with zero ads, zero logins, and no recurring subscription.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.boardfootlumber&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Board Foot & Lumber Cost Calc on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const bfOne=((+th.value||0)*(+wd.value||0)*(+ln.value||0))/12;
+      const netBf=bfOne*(+qt.value||0);
+      const grossBf=netBf*(1+(+ws.value||0)/100);
+      const cost=netBf*(+pr.value||0);
+      res.textContent=`${netBf.toFixed(2)} Board Feet · $${cost.toFixed(2)}`;
+      sub.textContent=`${bfOne.toFixed(2)} BF/board · With ${ws.value}% rough-milling waste: buy ${grossBf.toFixed(1)} BF ($${(grossBf*(+pr.value||0)).toFixed(2)})`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>

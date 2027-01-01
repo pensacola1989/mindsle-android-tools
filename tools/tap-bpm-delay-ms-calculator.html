@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Tap BPM, Delay Time (ms) & Pre-Delay Calculator — Android Metronome</title>
+  <meta name="description" content="Tap tempo online or convert any BPM into quarter, dotted-eighth, triplet, and sixteenth note reverb/delay times in milliseconds." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Tap Tempo BPM & Delay Milliseconds Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.65rem;font-weight:800;color:#38bdf8}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+    .cta:hover{background:#c2410c}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Tap Tempo BPM & Delay Milliseconds Calculator</h1>
+    <p>Convert song BPM (or tap the button) into exact quarter, dotted-8th, and triplet delay/reverb times in milliseconds.</p>
+    <div class="row">
+      <div><label>Song Tempo (BPM)</label><input id="bpm" type="number" value="120" min="20" max="300" /></div>
+      <div><label>Tap Tempo</label><button type="button" id="tapBtn" style="width:100%;padding:10px;border-radius:8px;border:none;background:#0f766e;color:#fff;font-weight:700;font-size:1rem;cursor:pointer">TAP BEAT</button></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Sample-Accurate Offline Stage Setlists & Tempo Trainer on Android?</h2>
+    <p><strong>Setlist Metronome & Tap BPM</strong> for Android runs 100% offline on the jobsite with zero ads, zero logins, and no recurring subscription.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.audiobpmmetro&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Setlist Metronome & Tap BPM on Google Play →</a>
+  </div>
+  <script>
+    let taps=[];
+    tapBtn.addEventListener('click',()=>{
+      const now=performance.now();
+      if(taps.length && now-taps[taps.length-1]>2500) taps=[];
+      taps.push(now);
+      if(taps.length>5) taps.shift();
+      if(taps.length>=2){
+        const avg=(taps[taps.length-1]-taps[0])/(taps.length-1);
+        bpm.value=Math.round(60000/avg);
+        calc();
+      }
+    });
+    function calc(){
+      const b=Math.max(20,+bpm.value||120);
+      const q=60000/b;
+      res.textContent=`${b} BPM · Quarter: ${q.toFixed(1)} ms`;
+      sub.textContent=`Dotted 1/8: ${(q*0.75).toFixed(1)} ms · 1/8: ${(q*0.5).toFixed(1)} ms · 1/8 Triplet: ${(q/3).toFixed(1)} ms · 1/16: ${(q*0.25).toFixed(1)} ms`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>

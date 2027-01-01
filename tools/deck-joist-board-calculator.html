@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Deck Board, Joist & Screw Calculator — Offline Android App</title>
+  <meta name="description" content="Calculate 12ft or 16ft decking boards, hidden fasteners or deck screws, 16-inch OC joists, and concrete footings instantly." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Deck Board, Joist & Screw Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.65rem;font-weight:800;color:#38bdf8}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+    .cta:hover{background:#c2410c}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Deck Board, Joist & Screw Calculator</h1>
+    <p>Estimate 5/4x6 or composite deck boards, hidden clips/screws, and 16-inch or 12-inch OC framing joists.</p>
+    <div class="row">
+      <div><label>Deck Length (ft)</label><input id="dl" type="number" value="16" step="0.5" /></div>
+      <div><label>Deck Width (ft)</label><input id="dw" type="number" value="12" step="0.5" /></div>
+      <div><label>Board Stock (ft)</label><select id="bl"><option value="12">12 ft boards</option><option value="16">16 ft boards</option><option value="20">20 ft boards</option></select></div>
+      <div><label>Joist Spacing</label><select id="oc"><option value="16">16" OC</option><option value="12">12" OC</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>Board Actual Width (in)</label><input id="bw" type="number" value="5.5" step="0.125" /></div>
+      <div><label>Gap (in)</label><input id="gap" type="number" value="0.1875" step="0.0625" /></div>
+      <div><label>Waste (%)</label><input id="wst" type="number" value="10" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Beam Spans, Concrete Footings & Saved Deck Material Budgets Offline?</h2>
+    <p><strong>Deck Joist, Beam & Board Calc</strong> for Android runs 100% offline on the jobsite with zero ads, zero logins, and no recurring subscription.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.deckframingcalc&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Deck Joist, Beam & Board Calc on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const L=+dl.value||0, W=+dw.value||0, stock=+bl.value||12, spacing=(+oc.value||16)/12;
+      const pitch=((+bw.value||5.5)+(+gap.value||0.1875))/12;
+      const rows=Math.ceil(W/pitch);
+      const lf=rows*L*(1+(+wst.value||0)/100);
+      const boards=Math.ceil(lf/stock);
+      const joists=Math.ceil(L/spacing)+1;
+      const screws=rows*joists*2;
+      res.textContent=`${boards} Deck Boards (${stock}' stock) · ${joists} Joists`;
+      sub.textContent=`Area: ${(L*W).toFixed(0)} sq ft · ${rows} rows · ${lf.toFixed(1)} linear ft · ~${screws} deck screws`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>

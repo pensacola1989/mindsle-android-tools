@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Room Paint Gallons & 4x8 Drywall Sheet Calculator</title>
+  <meta name="description" content="Estimate room wall & ceiling square footage, 4x8 or 4x12 drywall sheets, joint compound buckets, and 2-coat paint gallons." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Room Paint Gallons & Drywall Sheet Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.65rem;font-weight:800;color:#38bdf8}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+    .cta:hover{background:#c2410c}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Room Paint Gallons & Drywall Sheet Calculator</h1>
+    <p>Calculate net wall and ceiling area minus doors/windows for 2-coat paint gallons and 4x8 drywall sheet counts.</p>
+    <div class="row">
+      <div><label>Room Length (ft)</label><input id="rl" type="number" value="16" /></div>
+      <div><label>Room Width (ft)</label><input id="rw" type="number" value="14" /></div>
+      <div><label>Ceiling Height (ft)</label><input id="rh" type="number" value="9" /></div>
+      <div><label>Include Ceiling?</label><select id="ceil"><option value="1">Yes (Walls + Ceiling)</option><option value="0">Walls Only</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>Doors (21 sq ft ea)</label><input id="drs" type="number" value="2" /></div>
+      <div><label>Windows (15 sq ft ea)</label><input id="wns" type="number" value="2" /></div>
+      <div><label>Paint Coats</label><input id="cts" type="number" value="2" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Estimating Multi-Room Remodels With Mud Buckets, Screws & Saved Room Lists?</h2>
+    <p><strong>Paint & Drywall Room Estimator</strong> for Android runs 100% offline on the jobsite with zero ads, zero logins, and no recurring subscription.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.paintdrywallcalc&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Paint & Drywall Room Estimator on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const L=+rl.value||0, W=+rw.value||0, H=+rh.value||0;
+      const walls=2*(L+W)*H;
+      const cArea=(+ceil.value===1)?L*W:0;
+      const deduct=(+drs.value||0)*21 + (+wns.value||0)*15;
+      const net=Math.max(0, walls+cArea-deduct);
+      const gal=(net*(+cts.value||2))/350;
+      const sheets=Math.ceil((net*1.10)/32);
+      res.textContent=`${Math.ceil(gal)} Gal Paint (${gal.toFixed(1)} exact) · ${sheets} Drywall Sheets (4x8)`;
+      sub.textContent=`Net surface: ${net.toFixed(0)} sq ft · Primer (1 coat): ${(net/300).toFixed(1)} gal · Joint tape: ~${Math.ceil(sheets*12)} ft`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>
