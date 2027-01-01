@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Stair Stringer, Riser &amp; Tread Layout Calculator (IRC Check)</title>
+  <meta name="description" content="Calculate exact stair riser count, riser height in fractions, total run, stringer board length, and IRC 7.75-inch code compliance." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Stair Stringer & Riser Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.58rem;font-weight:800;color:#fbbf24}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#0f766e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>Stair Stringer, Riser &amp; Tread Layout Calculator</h1>
+    <p>Calculate exact riser count, fractional step rise, total horizontal run, and 2x12 stringer stock length for decks and interior stairs.</p>
+    <div class="row">
+      <div><label>Total Floor-to-Floor Rise (inches)</label><input id="rise" type="number" value="108" step="0.125" /></div>
+      <div><label>Target Riser Height (in)</label><input id="target" type="number" value="7.5" step="0.125" /></div>
+      <div><label>Tread Run Depth (in)</label><input id="tread" type="number" value="10.5" step="0.25" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Framing-Square Step Marks, Headroom Checks &amp; Saved Stringers Offline?</h2>
+    <p><strong>Stair Stringer &amp; Rise Layout</strong> for Android gives carpenters cumulative tape marks along the stringer edge 100% offline with zero ads.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.stairstringercalc&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get Stair Stringer &amp; Rise Layout on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const R=Math.max(8,+rise.value||108), T=Math.max(4,+target.value||7.5), D=Math.max(6,+tread.value||10.5);
+      const risers=Math.max(2,Math.round(R/T));
+      const exactRise=R/risers;
+      const treads=risers-1;
+      const totalRun=treads*D;
+      const stringerIn=Math.hypot(R,totalRun);
+      const angle=(Math.atan2(exactRise,D)*180/Math.PI).toFixed(1);
+      const codeOk=exactRise>=4&&exactRise<=7.75&&D>=10;
+      res.textContent=`${risers} Risers @ ${exactRise.toFixed(3)}" · ${treads} Treads`;
+      sub.textContent=`Total Run: ${(totalRun/12).toFixed(2)} ft (${totalRun.toFixed(1)}") · Stringer Length: ${(stringerIn/12).toFixed(2)} ft · Pitch: ${angle}° · ${codeOk?'IRC Code Friendly (<= 7.75")':'Check Local Stair Code'}`;
+    }
+    document.querySelectorAll('input').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>
