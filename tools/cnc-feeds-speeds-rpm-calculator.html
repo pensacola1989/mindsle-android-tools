@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free CNC Milling Feeds, Speeds, RPM & Radial Chip Thinning Calculator</title>
+  <meta name="description" content="Calculate spindle RPM, feed rate (IPM), material removal rate (MRR), and radial chip thinning compensation for endmills." />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"CNC Feeds, Speeds & Radial Chip Thinning Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:32px auto;padding:0 18px;background:#f8fafc;color:#0f172a;line-height:1.6}
+    .nav{font-size:.88rem;margin-bottom:14px} .nav a{color:#0f766e;text-decoration:none;font-weight:600}
+    .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    h1{margin:0 0 8px;font-size:1.62rem} h2{margin:0 0 8px;font-size:1.2rem}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+    label{font-size:.82rem;color:#475569;display:block;margin-bottom:4px;font-weight:600}
+    input,select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;box-sizing:border-box}
+    .out{background:#0f172a;color:#f8fafc;padding:18px;border-radius:12px;margin-top:16px}
+    .big{font-size:1.65rem;font-weight:800;color:#38bdf8}
+    .sub{margin-top:6px;font-size:.94rem;color:#cbd5e1}
+    .cta{display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="nav"><a href="../">← All Free Offline &amp; Web Calculators</a></div>
+  <div class="card">
+    <h1>CNC Feeds, Speeds & Radial Chip Thinning Calculator</h1>
+    <p>Compute spindle RPM and radial-chip-thinning-compensated feed rate (IPM) from catalog SFM and chip load (IPT).</p>
+    <div class="row">
+      <div><label>Cutter Dia (in)</label><input id="dia" type="number" value="0.5" step="0.0625" /></div>
+      <div><label>Flutes</label><input id="fl" type="number" value="3" /></div>
+      <div><label>Surface Speed (SFM)</label><input id="sfm" type="number" value="800" /></div>
+      <div><label>Chip Load (IPT)</label><input id="ipt" type="number" value="0.0035" step="0.0005" /></div>
+    </div>
+    <div class="row">
+      <div><label>Radial Stepover Ae (in)</label><input id="ae" type="number" value="0.05" step="0.01" /></div>
+      <div><label>Axial Depth Ap (in)</label><input id="ap" type="number" value="0.75" step="0.05" /></div>
+    </div>
+    <div class="out">
+      <div class="big" id="res">—</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Need Max-RPM Clamping, Rigid Tapping & Saved Shop Endmill Libraries Offline?</h2>
+    <p><strong>CNC Feeds, Speeds & Chip Load</strong> for Android runs 100% offline with zero ads, zero logins, and no recurring subscription.</p>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.mindsle.cncfeedsbench&referrer=utm_source%3Dweb_tool%26utm_medium%3Dseo">Get CNC Feeds, Speeds & Chip Load on Google Play →</a>
+  </div>
+  <script>
+    function calc(){
+      const D=Math.max(0.01,+dia.value||0.5), Z=Math.max(1,+fl.value||3), S=+sfm.value||500, fz=+ipt.value||0.002;
+      const Ae=Math.min(D,Math.max(0.001,+ae.value||0.1)), Ap=+ap.value||0.5;
+      const rpm=(S*3.8197)/D;
+      const rctf=(Ae<D*0.5)?(D/(2*Math.sqrt(D*Ae-Ae*Ae))):1.0;
+      const ipm=rpm*Z*fz*rctf;
+      const mrr=Ae*Ap*ipm;
+      res.textContent=`${Math.round(rpm)} RPM · ${ipm.toFixed(1)} IPM`;
+      sub.textContent=`Radial Chip Thinning Factor: ${rctf.toFixed(2)}x · Adj.IPT: ${(fz*rctf).toFixed(4)}" · MRR: ${mrr.toFixed(2)} in³/min`;
+    }
+    document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));
+    calc();
+  </script>
+</body>
+</html>
